@@ -7,8 +7,7 @@
 
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="case-study-page">
-  <body class="case-study-page" style="--scanline-opacity: 0;"></body>
+<body class="case-study-page" style="--scanline-opacity: 0;">
 
   <div class="canvas">
     
@@ -48,14 +47,11 @@
 
    
 
-<!--------------------------------------->
-<!------- CASE STUDY 01 ----------------->
-<!--------------------------------------->
+<!-- CASE STUDY 01 -->
 
 <section id="case-study-01" class="case-study-block-wide">
   <header class="section-header">
     <div class="header-title-zone">
-      <!-- Replace the <h2> with an <img> tag -->
       <img src="assets/electronics-packaging/7-elevenlogo.png" alt="7-Eleven Logo" class="header-logo-large">
     </div>
       <p class="header-subtitle">
@@ -63,7 +59,7 @@
       </p>
   </header>
       
-      <div class=".panel-display">
+      <div>
         <div class="frame frame-big lightbox-trigger" data-fullsrc="assets/electronics-packaging/711-earbudpackages-allsides.png" data-caption="3D Exploded Component Render">
             <span class="sticker-label">Connect Electronics by 7ELEVEN</span>
             <img src="assets/electronics-packaging/711-earbudpackages-allsides.png" alt="3D Exploded Component Render" class="frame-img">
@@ -99,14 +95,14 @@
       </div>
 </section>
 
-<section id="case-study-04" class="case-study-block"></section>
+<section id="case-study-04" class="case-study-block">
       <div class="panel-display">
         <div class="frame frame-big lightbox-trigger" data-fullsrc="assets/electronics-packaging/ht-earbud-exploded.png" data-caption="Full Assembly Render">
             <span class="sticker-label">02 Full Assembly</span>
             <img src="assets/electronics-packaging/ht-earbud-exploded.png" alt="Full Assembly Render" class="frame-img">
         </div>
 
-        <div class="frame frame-big lightbox-trigger" data-fullsrc="path-to-your-photo-image.jpg" data-caption="Finished Product Photo Close-Up">
+        <div class="frame frame-big lightbox-trigger" data-fullsrc="assets/electronics-packaging/711-earbud-photo.jpg" data-caption="Finished Product Photo Close-Up">
             <span class="sticker-label">02 Sub-Assembly</span>
             <img src="assets/electronics-packaging/711-earbud-photo.jpg" alt="Finished Product Photo Close-Up" class="frame-img">
         </div>
@@ -114,15 +110,12 @@
 </section>
 
 
-<!--------------------------------------->
-<!------- CASE STUDY 02 ----------------->
-<!--------------------------------------->
+<!-- CASE STUDY 02 -->
 
 <section id="case-study-02" class="case-study-block">
   <header class="section-header">
     <div class="header-title-zone">
-      <!-- Replace the <h2> with an <img> tag -->
-      <img src="assets/electronics-packaging/ht-logo.png" alt="7-Eleven Logo" class="header-logo-large">
+      <img src="assets/electronics-packaging/ht-logo.png" alt="Hot Tips Logo" class="header-logo-large">
     </div>
       <p class="header-subtitle">
         Developing a timeless packaging design and product displays able to fit in any storefront with a small footprint.
@@ -169,6 +162,7 @@
       <h3>6 Years later...</h3>
           <p>
             After moving on to Appfire Technologies in 2020, it's nice to see I wasn't replaced, the products and displays are as I created them with no need of updating. My future-proofing plan was a success.
+          </p>
     </div>
 
     <div class="spec-card">
@@ -188,16 +182,16 @@
   </div>
   </section>
 
-  <section id="case-study-04" class="case-study-block"></section>
+  <section id="case-study-04" class="case-study-block">
     <div class="panel-display">
         <div class="frame frame-big lightbox-trigger" data-fullsrc="assets/electronics-packaging/ht-in-the-wild-1.jpg" data-caption="Full Assembly Render">
             <span class="sticker-label">Photo taken July, 2026</span>
-            <img src="assets/electronics-packaging/ht-in-the-wild-1.jpg" alt="Full Assembly Render" class="frame-img">
+            <img src="assets/electronics-packaging/ht-in-the-wild-1.jpg" alt="Hot Tips display in a store, July 2026" class="frame-img">
         </div>
 
         <div class="frame frame-small lightbox-trigger" data-fullsrc="assets/electronics-packaging/ht-in-the-wild-2.jpg" data-caption="Finished Product Photo Close-Up">
             <span class="sticker-label">All Packages</span>
-            <img src="assets/electronics-packaging/ht-in-the-wild-2.jpg" alt="Finished Product Photo Close-Up" class="frame-img">
+            <img src="assets/electronics-packaging/ht-in-the-wild-2.jpg" alt="Hot Tips packages on a store shelf" class="frame-img">
         </div>
     </div>
 
@@ -207,10 +201,7 @@
             Seeing my work in random grocery and convenience stores accross the US can be surreal sometimes.
           </p>
         </div>
-    </div>
-  <section>
-
-    
+  </section>
 
     <section id="case-study-02" class="case-study-block">
       <div class="archive-section">
@@ -234,32 +225,11 @@
           </a>
         </div>
       </div>
-    
-      <!-- LIGHTBOX MODAL WITH ARROWS -->
-<div id="hud-lightbox" class="hud-lightbox" aria-hidden="true">
-  <button class="lightbox-close" id="lightboxClose">&times;</button>
-  <button class="lightbox-arrow lightbox-prev" id="lightboxPrev">&#10094;</button>
-  <button class="lightbox-arrow lightbox-next" id="lightboxNext">&#10095;</button>
-  
-  <div class="lightbox-content">
-    <img id="lightboxImg" src="" alt="Enlarged View">
-    <div id="lightboxCaption" class="lightbox-caption"></div>
-  </div>
-</div>
-
-  <div class="grid-story">
-    <div class="story-block">
-      
-    </div>
-  </div>
-
 </section>
 
 
     
-<!--------------------------------------->
     <!-- FOOTER / SKILLS SECTION -->
-<!--------------------------------------->     
 
 <section class="skills-section">
   <div class="skills-layout">
@@ -340,6 +310,17 @@
       </div>
 </section>
 
+  </div>
+
+  <!-- LIGHTBOX MODAL WITH ARROWS -->
+  <div id="hud-lightbox" class="hud-lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose">&times;</button>
+    <button class="lightbox-arrow lightbox-prev" id="lightboxPrev">&#10094;</button>
+    <button class="lightbox-arrow lightbox-next" id="lightboxNext">&#10095;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="Enlarged View">
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
   </div>
 
   <script src="script.js"></script>

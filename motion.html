@@ -6,15 +6,10 @@
   <title>Motion - Case Study</title>
 
   <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
 </head>
 
-<!-- Add to <head> if not already included -->
-<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-
-<body class="case-study-page">
-    <body class="case-study-page" style="--scanline-opacity: 0;"></body>
-
-    
+<body class="case-study-page" style="--scanline-opacity: 0;">
 
   <div class="canvas">
     
@@ -54,10 +49,8 @@
 
 
     
-    <!--------------------------------------->
-    <!------- CASE STUDY 01 ----------------->
-    <!--------------------------------------->
-
+        <!-- CASE STUDY 01 -->
+    
     <!-- CASE STUDY SECTION -->
 <section id="motion-case-study" class="case-study-block">
   <header class="section-header header-stacked">
@@ -220,7 +213,6 @@
 
     </div>
   </div>
-</section>
 
       <!-- ROW 1: 75% Text / 25% Role & Specs -->
 <div class="grid-story">
@@ -263,27 +255,13 @@
       <img src="assets/motion/lottie-sq-3.png" alt="Single Layer Animations" class="archive-img">
       <div class="archive-overlay"><span>[ Single Layer Animations ]</span></div>
     </a>
-    
   </div>
 </div>
-
-<!-- LIGHTBOX MODAL WITH ARROWS -->
-<div id="hud-lightbox" class="hud-lightbox" aria-hidden="true">
-  <button class="lightbox-close" id="lightboxClose">&times;</button>
-  <button class="lightbox-arrow lightbox-prev" id="lightboxPrev">&#10094;</button>
-  <button class="lightbox-arrow lightbox-next" id="lightboxNext">&#10095;</button>
-  
-  <div class="lightbox-content">
-    <img id="lightboxImg" src="" alt="Enlarged View">
-    <div id="lightboxCaption" class="lightbox-caption"></div>
-  </div>
-</div>
+</section>
 
 
 
-<!--------------------------------------->
-<!------- CASE STUDY 02 ----------------->
-<!--------------------------------------->
+<!-- CASE STUDY 02 -->
 
 
 <section id="case-study-02" class="case-study-block">
@@ -369,24 +347,11 @@
   </div>
 </div>
 
-<!-- LIGHTBOX MODAL WITH ARROWS -->
-<div id="hud-lightbox" class="hud-lightbox" aria-hidden="true">
-  <button class="lightbox-close" id="lightboxClose">&times;</button>
-  <button class="lightbox-arrow lightbox-prev" id="lightboxPrev">&#10094;</button>
-  <button class="lightbox-arrow lightbox-next" id="lightboxNext">&#10095;</button>
-  
-  <div class="lightbox-content">
-    <img id="lightboxImg" src="" alt="Enlarged View">
-    <div id="lightboxCaption" class="lightbox-caption"></div>
-  </div>
-</div>
 </section>
 
 
 
-<!--------------------------------------->
-<!------- Agile Poker CASE STUDY 03 ----------------->
-<!--------------------------------------->
+<!-- Agile Poker CASE STUDY 03 -->
 
 
 <section id="case-study-02" class="case-study-block">
@@ -453,7 +418,7 @@
       </div>
 </section>
 
-<section id="case-study-04" class="case-study-block"></section>
+<section id="case-study-04" class="case-study-block">
       <div class="panel-display">
         <div class="frame frame-big lightbox-trigger" data-fullsrc="assets/motion/agile-poker-frame-1.jpg" data-caption="Full Assembly Render">
             <span class="sticker-label">Transition Comps</span>
@@ -474,8 +439,6 @@
           </p>
         </div>
       </div>
-</section>
-      
 
   <!-- ROW 2: Bottom Production Files Grid -->
 <div class="archive-section">
@@ -500,23 +463,10 @@
   </div>
 </div>
 
-<!-- LIGHTBOX MODAL WITH ARROWS -->
-<div id="hud-lightbox" class="hud-lightbox" aria-hidden="true">
-  <button class="lightbox-close" id="lightboxClose">&times;</button>
-  <button class="lightbox-arrow lightbox-prev" id="lightboxPrev">&#10094;</button>
-  <button class="lightbox-arrow lightbox-next" id="lightboxNext">&#10095;</button>
-  
-  <div class="lightbox-content">
-    <img id="lightboxImg" src="" alt="Enlarged View">
-    <div id="lightboxCaption" class="lightbox-caption"></div>
-  </div>
-</div>
 </section>
 
 
-<!--------------------------------------->
     <!-- FOOTER / SKILLS SECTION -->
-<!--------------------------------------->
 
 
 <section class="skills-section">
@@ -598,6 +548,17 @@
       </div>
     </section>
 
+  </div>
+
+  <!-- LIGHTBOX MODAL WITH ARROWS -->
+  <div id="hud-lightbox" class="hud-lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose">&times;</button>
+    <button class="lightbox-arrow lightbox-prev" id="lightboxPrev">&#10094;</button>
+    <button class="lightbox-arrow lightbox-next" id="lightboxNext">&#10095;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="Enlarged View">
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
   </div>
 
   <script src="script.js"></script>

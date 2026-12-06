@@ -792,9 +792,9 @@ document.addEventListener('DOMContentLoaded', () => {
   mainImg?.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
-    updateGalleryState(activeIndex);
     lightbox?.classList.add('active');
     lightbox?.setAttribute('aria-hidden', 'false');
+    updateGalleryState(activeIndex);
   });
 
   // --- LIGHTBOX CONTROLS ---

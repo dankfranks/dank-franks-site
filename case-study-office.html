@@ -8,9 +8,6 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 
-<!-- Add to <head> if not already included -->
-<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-
 <body class="case-study-page" style="--scanline-opacity: 0;">
 
 
@@ -52,9 +49,7 @@
 
 
     
-<!--------------------------------------->
-<!------- CASE STUDY 01 ----------------->
-<!--------------------------------------->
+<!-- CASE STUDY 01 -->
 
 
 <section id="case-study-02" class="case-study-block">
@@ -119,7 +114,6 @@
           
           
         <div class="motion-param-block">
-            <div class="story-block"></div>
         <h3>The Concept.</h3>
         <p>
             Our goal was to create a relaxing space with warm tones, natural light and plant life (like a campfire) with underlying advanced tech fucntions.
@@ -143,12 +137,9 @@
           </div>
         </div>
     </div>
-</div>
-<section>
+</section>
 
-
-
-<section id="case-study-04" class="case-study-block"></section>
+<section id="case-study-04" class="case-study-block">
     <div class="panel-display">
         <div class="frame frame-big lightbox-trigger" data-fullsrc="assets/office-case-study/office-bp-1.png" data-caption="Full Assembly Render">
             <span class="sticker-label">Blueprint Reference</span>
@@ -167,15 +158,11 @@
             With only the given measurements and basic area placements I brought the space to life with 3D models, textures, lighting, and even the HVAC system.
           </p>
         </div>
-    </div>
-    
 </section>
 
 
 
-<!--------------------------------------->
-<!------- CASE STUDY Part2 ----------------->
-<!--------------------------------------->
+<!-- CASE STUDY Part2 -->
 
 
 <section id="case-study-02" class="case-study-block">
@@ -208,7 +195,8 @@
     <div class="video-click-overlay" id="ytVideoOverlay1" aria-label="Toggle Play/Pause">
       <div class="pause-indicator" id="pauseIndicator1">PAUSED</div>
     </div>
-</div>
+  </div>
+      </div>
 
       <div class="grid-story">
         <div class="story-block">
@@ -234,9 +222,7 @@
   </section>
 
 
-<!--------------------------------------->
     <!-- FOOTER / SKILLS SECTION -->
-<!--------------------------------------->
 
 
     <section class="skills-section">
@@ -318,6 +304,17 @@
       </div>
     </section>
 
+  </div>
+
+  <!-- LIGHTBOX MODAL WITH ARROWS -->
+  <div id="hud-lightbox" class="hud-lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose">&times;</button>
+    <button class="lightbox-arrow lightbox-prev" id="lightboxPrev">&#10094;</button>
+    <button class="lightbox-arrow lightbox-next" id="lightboxNext">&#10095;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="Enlarged View">
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
   </div>
 
   <script src="script.js"></script>
