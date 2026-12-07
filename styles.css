@@ -280,7 +280,6 @@ h1 span {
 }
 .preset-btn.active, .preset-btn:hover {
   background: var(--accent);
-  box-shadow: 0 0 10px var(--accent);
 }
 
 /* ==========================================================================
@@ -487,7 +486,7 @@ h1 span {
   font-weight: 700;
   text-decoration: none;
   transition: all 0.2s ease;
-  clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+  border-radius: 3px;
   box-sizing: border-box;
 }
 
@@ -509,7 +508,6 @@ h1 span {
   background: var(--accent-glow, rgba(0, 240, 255, 0.2));
   color: var(--accent);
   transform: translateY(-2px);
-  box-shadow: 0 0 10px var(--accent-glow, rgba(0, 240, 255, 0.25));
 }
 
 /* --- SMALL & MOBILE SCREENS --- */
@@ -566,14 +564,7 @@ h1 span {
   transition: all 0.2s ease;
 
   /* FLIPPED CORNER CUTS: Top-Left & Bottom-Right clipped instead (or swap to 0 10px / 100% calc(100%-10px)) */
-  clip-path: polygon(
-    0 0, 
-    calc(100% - 10px) 0, 
-    100% 10px, 
-    100% 100%, 
-    10px 100%, 
-    0 calc(100% - 10px)
-  );
+  border-radius: 3px;
   
   /* ADJUST RIGHT MARGIN HERE */
   margin-right: 2rem; 
@@ -620,7 +611,7 @@ h1 span {
   color: var(--text);
   display: flex; align-items: center; gap: 0.5rem;
   transition: all 0.2s ease;
-  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  border-radius: 3px;
 }
 .skill-sticker::before { content: ""; width: 4px; height: 4px; background: var(--muted); }
 .skill-sticker:hover {
@@ -922,14 +913,7 @@ h1 span {
   backdrop-filter: blur(8px);
   
   /* Chamfered corners matching HUD components */
-  clip-path: polygon(
-    0 0, 
-    calc(100% - 8px) 0, 
-    100% 8px, 
-    100% 100%, 
-    8px 100%, 
-    0 calc(100% - 8px)
-  );
+  border-radius: 3px;
   
   /* Hidden by default until scrolled down */
   opacity: 0;
@@ -948,7 +932,6 @@ h1 span {
   border-color: var(--accent);
   background: var(--surface);
   color: #ffffff;
-  box-shadow: 0 0 15px var(--accent-glow);
   transform: translateY(-3px);
 }
 
@@ -1024,14 +1007,7 @@ section[id] {
   border: 1px solid var(--border);
   padding: 0;
   overflow: hidden;
-  clip-path: polygon(
-    0 0, 
-    calc(100% - 16px) 0, 
-    100% 16px, 
-    100% 100%, 
-    16px 100%, 
-    0 calc(100% - 16px)
-  );
+  border-radius: 3px;
   transition: all 0.3s ease;
 }
 
@@ -1041,7 +1017,6 @@ section[id] {
 
 .frame:hover {
   border-color: var(--accent);
-  box-shadow: 0 0 15px var(--accent-glow);
 }
 
 .frame-img {
