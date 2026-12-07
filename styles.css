@@ -2149,3 +2149,122 @@ img.logo-on-light { display: none; }
   .nav-index-links .index-btn { padding: 0.6rem 0.45rem !important; gap: 0.3rem !important; }
   .nav-index-links .index-label { font-size: 0.76rem !important; }
 }
+
+/* ===== Résumé page ===== */
+.resume-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+}
+.resume-header .header-subtitle { margin: 0; }
+.resume-actions { margin-top: 1rem; }
+
+.resume {
+  max-width: 860px;
+  margin: 0 0 4rem;
+  padding: 2.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  line-height: 1.6;
+}
+.resume-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin: 0 0 2rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.resume-contact a { color: var(--accent); text-decoration: none; }
+.resume-contact a:hover { text-decoration: underline; }
+
+.resume h3 {
+  margin: 2.25rem 0 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-header);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.resume h3:first-of-type { margin-top: 0; }
+.resume-summary { margin: 0; }
+
+.resume-job { margin-bottom: 1.6rem; }
+.resume-job:last-child { margin-bottom: 0; }
+.resume-job-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.resume-job h4 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--text);
+}
+.resume-org { color: var(--muted); font-size: 0.9rem; }
+.resume-dates {
+  flex-shrink: 0;
+  font-family: var(--font-tech);
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.resume-job ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+.resume-job li { margin-bottom: 0.3rem; }
+
+.resume-skills {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+}
+.resume-skills dt { font-weight: 700; color: var(--text); }
+.resume-skills dd { margin: 0; }
+
+@media (max-width: 600px) {
+  .resume { padding: 1.5rem 1.1rem; }
+  .resume-job-head { flex-direction: column; gap: 0.1rem; }
+  .resume-skills { grid-template-columns: 1fr; gap: 0.15rem; }
+  .resume-skills dd { margin-bottom: 0.6rem; }
+}
+
+/* Print / PDF: plain black on white, one clean document */
+@media print {
+  @page { size: letter; margin: 0.45in 0.6in; }
+  :root, :root[data-theme] {
+    --bg: #fff; --surface: #fff; --text: #111; --muted: #444;
+    --accent: #111; --border: #bbb;
+    --font-header: Helvetica, Arial, sans-serif;
+    --font-body: Helvetica, Arial, sans-serif;
+    --font-tech: Helvetica, Arial, sans-serif;
+  }
+  html, body { background: #fff !important; color: #111 !important; font-size: 9.4pt; }
+  html, body { min-height: 0 !important; height: auto !important; padding: 0 !important; margin: 0 !important; }
+  .resume h3 { break-after: avoid; }
+  body::before, body::after, canvas { display: none !important; }
+  .comic-nav, .resume-actions, body > .skills-section { display: none !important; }
+  .container { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .resume-header { display: block; margin: 0 0 0.3rem; padding: 0; border: none; }
+  .resume-header .header-title-zone { display: block; }
+  .resume-header h2 { font-size: 22pt !important; line-height: 1.1 !important; color: #111 !important; margin: 0; }
+  .resume-header .accent-text { display: inline; margin-left: 0.25em; color: #111 !important; background: none !important; -webkit-background-clip: border-box; background-clip: border-box; text-shadow: none !important; }
+  .resume-header .header-subtitle { max-width: none; padding: 0 !important; border: none !important; background: none !important; font-size: 11pt; color: #444 !important; }
+  .resume { max-width: none; margin: 0; padding: 0; border: none; background: none; line-height: 1.3; }
+  .resume-contact { margin-bottom: 0.6rem; font-size: 9.5pt; }
+  .resume-contact a { color: #111; }
+  .resume h3 { margin: 0.8rem 0 0.4rem; font-size: 8.5pt; color: #111; }
+  .resume-job { margin-bottom: 0.55rem; break-inside: avoid; }
+  .resume-job ul { margin-top: 0.2rem; }
+  .resume-job h4 { font-size: 10.5pt; }
+  .resume-job li { margin-bottom: 0.05rem; }
+  .resume-skills { gap: 0.2rem 1.2rem; }
+}
