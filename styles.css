@@ -5,7 +5,6 @@
   --bg: #030712;
   --surface: #0f172a;
   --surface-hover: #0f172a;
-  --container-bg: #030712;
   --border: #1e293b;
   --border-bright: #38bdf8;
   --text: #f1f5f9;
@@ -13,15 +12,11 @@
   --accent: rgba(0, 240, 255);
   --accent-alt: rgba(0, 240, 255);
   --accent-glow: #00f0ff;
-  --radial-orange: rgba(235, 120, 30, 0.65);
-  --radial-cyan: rgba(0, 180, 216, 0.75); 
-  --radial-blue: rgba(0, 150, 214, 0.7);
   --font-tech: 'JetBrains Mono', monospace;
   --font-header: var(--font-tech);
   --font-body: var(--font-tech);
   --scanline-opacity: 0.0;
   --stroke-color: #00f0ff;
-  --shadow:#00f0ff;
   --bg-darkmode: rgba(3, 7, 18, 0.65);
   --bg-lightmode: rgba(212, 224, 255, 0.65);
 }
@@ -38,7 +33,6 @@
   --accent-alt: #121316;
   --surface: #0f172a;
   --surface-hover: #0f172a;
-  --container-bg: #030712;
   --border: #1e293b;
   --border-bright: #38bdf8;
   --box-shadow:#00f0ff;
@@ -63,7 +57,6 @@
   --accent-glow: rgba(255, 140, 0, 0.25);
   --surface: #0f0b07;
   --surface-hover: #131009;
-  --container-bg: #0f0b07;
   --border: #1e3b39;
   --border-bright: #14a3a5;
   --box-shadow:none;
@@ -88,7 +81,6 @@
   --accent-glow: rgba(255, 170, 0, 0.25);
   --surface: #ede8df;   
   --surface-hover: #f4efe7;
-  --container-bg: #f1ede4; 
   --border: #d6cfc4;   
   --border-bright: #bc6c25;
   --stroke-color: #e7dace;
@@ -136,12 +128,6 @@ body::before {
   z-index: 2; 
 }
 
-body.no-scanlines {
-  --scanline-opacity: 0;
-}
-
-
-
 /* ==========================================================================
    HOMEPAGE COMPONENTS & HUD CONTROLS
    ========================================================================== */
@@ -180,38 +166,7 @@ h1 span {
 }
 .tagline strong { color: var(--text); }
 
-/* HUD METADATA BAR */
-.hud-meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.75rem;
-  color: var(--muted);
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 0.5rem;
-  margin-bottom: 2rem;
-  letter-spacing: 0.1em;
-}
-.hud-status { color: var(--accent); display: flex; align-items: center; gap: 0.5rem; }
-.status-dot { 
-  width: 8px; height: 8px; 
-  background: var(--accent); 
-  border-radius: 50%; 
-  box-shadow: 0 0 8px var(--accent); 
-  animation: pulse 2s infinite; 
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
-}
-
 /* HUD CONTROL MODULE */
-.hud-header-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 1.5rem;
-}
 
 .hud-control-module {
   display: flex;
@@ -268,7 +223,7 @@ h1 span {
 .hud-dials {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.5rem;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -318,63 +273,7 @@ h1 span {
   pointer-events: none;
 }
 
-.dial-container {
-  position: relative;
-  width: 24px;
-  height: 24px;
-}
-
-.dial-input {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 24px;
-  height: 24px;
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-  /* Dynamic conic gradient slice using JS variable --knob-pct */
-  background: conic-gradient(
-    var(--accent-glow, rgba(0, 240, 255, 0.35)) 0deg var(--knob-angle, 0deg),
-    transparent var(--knob-angle, 0deg) 360deg
-  );
-  cursor: pointer;
-  outline: none;
-  box-shadow: 0 0 6px var(--accent-glow);
-}
-
-/* Remove center pointer ticks if you used pseudo-elements earlier */
-.dial-input::after {
-  display: none;
-}
-
 /* Dial Tick Indicator */
-.dial-tick {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 45%;
-  height: 2px;
-  background: var(--accent);
-  transform-origin: left center;
-  transform: rotate(var(--knob-angle, -45deg));
-  pointer-events: none;
-}
-
-.hud-dials { display: flex; gap: 0.5rem; }
-.dial {
-  width: 24px; height: 24px;
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-  position: relative;
-}
-.dial::after {
-  content: '';
-  position: absolute;
-  top: 50%; left: 50%;
-  width: 45%; height: 2px;
-  background: var(--accent);
-  transform-origin: left center;
-  transform: rotate(-45deg);
-}
 
 .hud-preset-buttons { display: flex; gap: 0.5rem; }
 .preset-btn {
@@ -566,178 +465,6 @@ h1 span {
 }
 .gate-card:hover .case-links li { color: var(--text); }
 
-/* SLIDER BANNER */
-/* SLIDER BANNER FRAME */
-.featured-banner-slider {
-  position: relative !important;
-  width: 100%;
-  aspect-ratio: 16 / 6;
-  margin: 2rem 0;
-  overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  clip-path: polygon(
-    16px 0, 
-    100% 0, 
-    100% calc(100% - 16px), 
-    calc(100% - 16px) 100%, 
-    0 100%, 
-    0 16px
-  );
-}
-
-/* Prevent scan-line from shifting layout content downward */
-.featured-banner-slider .scanline {
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  pointer-events: none !important;
-  z-index: 5 !important;
-}
-
-.slider-track {
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-}
-
-.slide {
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  display: block !important;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.5s ease-in-out;
-}
-
-.slide.active {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.slide img {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  display: block !important;
-}
-
-.slide-caption {
-  position: absolute !important;
-  bottom: 16px !important;
-  left: 16px !important;
-  z-index: 10 !important;
-  
-  /* Restores background frame styling */
-  background: rgba(3, 7, 18, 0.85) !important;
-  color: var(--accent) !important;
-  font-family: var(--font-header) !important;
-  font-size: .85rem !important;
-  padding: 6px 12px !important;
-  border: 1px solid var(--border) !important;
-  clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px) !important;
-  
-  /* Ensures click events bubble up to the link/lightbox trigger */
-  pointer-events: none !important; 
-}
-
-.lightbox-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(3, 7, 18, 0.85);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-.lightbox-overlay.active {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.lightbox-frame {
-  position: relative;
-  max-width: 90vw;
-  max-height: 85vh;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 1rem;
-  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
-}
-
-.lightbox-frame img {
-  max-width: 100%;
-  max-height: 75vh;
-  object-fit: contain;
-  display: block;
-}
-
-.lightbox-caption-text {
-  margin-top: 0.75rem;
-  font-family: var(--font-header);
-  font-size: 0.85rem;
-  color: var(--accent);
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 8px;
-  right: 12px;
-  background: none;
-  border: none;
-  color: var(--text);
-  font-size: 1.5rem;
-  cursor: pointer;
-}
-
-.slider-btn {
-  position: absolute !important;
-  top: 50% !important;
-  transform: translateY(-50%) !important;
-  z-index: 10 !important;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  color: var(--accent);
-  font-family: var(--font-header);
-  font-size: 1rem;
-  font-weight: bold;
-  width: 36px;
-  height: 36px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
-}
-
-.prev-btn { left: 16px !important; }
-.next-btn { right: 16px !important; }
-
-.slider-btn:hover {
-  background: var(--accent);
-  color: var(--bg);
-  border-color: var(--accent);
-  box-shadow: 0 0 10px var(--accent-glow);
-}
-
-
-
 /* --- TOP NAV BAR LAYOUT --- */
 .comic-nav {
   display: flex;
@@ -770,17 +497,12 @@ h1 span {
   border: 1px solid var(--border, #1e293b);
   color: var(--text, #f1f5f9);
   font-family: var(--font-tech, 'JetBrains Mono', monospace);
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   font-weight: 700;
   text-decoration: none;
   transition: all 0.2s ease;
-  text-decoration: none;
-  font-family: var(--font-tech, 'JetBrains Mono', monospace);
-  font-size: 0.85rem;
-  transition: all 0.2s ease;
   clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
   box-sizing: border-box;
-  
 }
 
 .index-btn .index-num {
@@ -837,9 +559,6 @@ h1 span {
 }
 
 /* Optional: Dial back or hide the effect on your Minimal Earth-Tone preset */
-:root[data-theme="minimal"] #circuit-canvas {
-  opacity: 0.15; 
-}
 
 /* ==========================================================================
    FOOTER / SOCIAL / HEART
@@ -856,10 +575,10 @@ h1 span {
   font-family: inherit;
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--fg);
+  color: inherit;
   text-decoration: none;
   transition: all 0.2s ease;
-  
+
   /* FLIPPED CORNER CUTS: Top-Left & Bottom-Right clipped instead (or swap to 0 10px / 100% calc(100%-10px)) */
   clip-path: polygon(
     0 0, 
@@ -956,7 +675,9 @@ h1 span {
   grid-template-columns: 1fr 1fr;
   gap: 2rem;
   align-items: center;
-  margin-bottom: 2.5rem;
+  margin-top: 4rem !important;
+  margin-bottom: 2.5rem !important;
+  padding-top: 3rem !important;
   padding-bottom: 1.5rem;
   border-bottom: 1px dashed var(--border, #1e293b);
   width: 100%;
@@ -1172,19 +893,6 @@ h1 span {
   }
 }
 
-
-/* --- SMALL & MOBILE SCREENS --- */
-@media (max-width: 768px) {
-  .nav-index-links {
-    flex-direction: column;
-    align-items: flex-end; /* Keeps items pinned to top-right */
-  }
-
-  .index-btn:hover {
-    transform: translateX(-3px); /* Shift left on hover when stacked */
-  }
-}
-
 /* ==========================================================================
    CASE STUDY COMPONENTS (HOMEPAGE MATCHING BOX STYLES)
    ========================================================================== */
@@ -1274,25 +982,10 @@ h1 span {
 
 .case-study-block {
   width: 100%;
-  max-width: 100%; /* Ensure no max-width cap is constraining it */
-  box-sizing: border-box;
-}
-.case-study-block {
-  width: 100%;
-  max-width: 1200px; /* or 100% if edge-to-edge */
+  max-width: 1200px;
   margin: 0 auto;
   box-sizing: border-box;
 }
-
-/* Add breathing room around section headers */
-.section-header {
-  margin-top: 4rem !important;
-  margin-bottom: 2.5rem !important;
-  padding-top: 3rem !important;
-}
-
-/* Ensure dotted section divider lines have clearance */
-
 
 .case-study-block .header-title-zone h2 {
   font-size: 4rem;
@@ -1305,7 +998,6 @@ h1 span {
   font-size: 1.1rem;
   line-height: 1.6;
 }
-
 
 html {
   scroll-behavior: smooth;
@@ -1329,13 +1021,6 @@ section[id] {
 }
 
 /* Scope full-width expansion strictly to Case Study 02 */
-#case-study-05 .panel-display-banner-electronics {
-  display: flex !important;
-  width: 100% !important;
-  max-width: 100% !important; 
-  height: 300px !important; 
-}
-
 
 .frame-img-single {
   width: 100% !important;
@@ -1345,35 +1030,6 @@ section[id] {
   display: block !important;
   aspect-ratio: 16 / 9 !important; /* Force fixed ratio */
 }
-
-
-/* --- PANEL DISPLAY GRID --- */
-/* Ensure the grid wrapper sits side-by-side on desktop */
-/* ==========================================================================
-   STYLIZED VERTICAL ZOOM FRAME
-   ========================================================================== */
-
-/* CSS Fix */
-.panel-display {
-  display: flex;
-  gap: 20px;
-  width: 100%;
-  margin-top: 3rem;
-}
-
-.panel-display.panel-full .frame {
-  flex: 1 1 100%;
-  width: 100%;
-  height: 100%;
-}
-
-.frame-img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-
 
 /* --- MAIN PANEL FRAME (CHAMFERED CORNERS & HOVER GLOWS) --- */
 .frame {
@@ -1403,14 +1059,13 @@ section[id] {
 }
 
 .frame-img {
-  width: cover;
+  width: 100%;
   height: 380px;
   object-fit: cover;
   display: block;
   filter: brightness(0.85) contrast(1.1);
   transition: transform 0.4s ease, filter 0.4s ease;
 }
-
 
 .frame:hover .frame-img {
   transform: scale(1.02);
@@ -1483,7 +1138,6 @@ section[id] {
   box-shadow: none !important;
   outline: none !important;
   background: transparent !important;
-  padding: .2 !important; /* Removes internal padding since there's no frame */
 }
 
 .spec-title {
@@ -1648,10 +1302,6 @@ section[id] {
   color: var(--accent, #ff9900);
 }
 
-
-
-
-
 /* ==========================================================================
    PANEL DISPLAY & FRAME ZOOM (MAGNIFYING GLASS) INTEGRATION
    Kept at the top level (outside any @media query) so the hover-magnifier
@@ -1663,6 +1313,7 @@ section[id] {
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
   align-items: start; /* right column no longer stretches to match the tall left frame */
+  margin-top: 3rem;
   margin-bottom: 2rem;
   width: 100%;
 }
@@ -1720,13 +1371,6 @@ section[id] {
   flex-direction: column;
   gap: 1rem;
   height: 100%;
-}
-
-.panel-right-caption {
-  color: var(--text-muted, #94a3b8);
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin: 0;
 }
 
 /* ==========================================================================
@@ -1877,16 +1521,10 @@ section[id] {
   border: none;
 }
 
-.compare-range:focus-visible ~ .compare-handle .compare-handle-grip {
-  box-shadow: 0 0 0 3px var(--accent-glow), 0 0 10px var(--accent-glow);
-}
-
 /* ==========================================================================
    FIXED-HEIGHT 12-AVATAR GRID FRAME
    ========================================================================== */
 
-/* Outer Frame Container */
-/* Container Box */
 /* Outer Frame Box */
 .panel-right-grid {
   position: relative;
@@ -1904,19 +1542,6 @@ section[id] {
   gap: 0.5rem;
   width: 100%;
   height: auto; /* Removes 500px pixel lock */
-}
-
-/* Individual grid cell */
-.thumb-item {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1; /* forces strict square tiles */
-  overflow: hidden !important;
-  border-radius: 3px;
-  border: none;
-  background: none;
-  cursor: pointer;
-  transition: border-color 0.3s ease;
 }
 
 /* Image fit constraints — this is the part that actually makes them "fit within the box" */
@@ -2008,26 +1633,11 @@ body.light-mode .lottie-slot {
   justify-content: center !important;
 }
 
-.motion-param-block h5 {
-  font-family: var(--font-header) !important;
-  font-size: 1.15rem !important;
-  color: var(--text-main, #ffffff) !important;
-  margin-bottom: 0.5rem !important;
-}
-
 .motion-param-block p {
   color: var(--muted) !important;
   font-size: 0.95rem !important;
   line-height: 1.6 !important;
   margin: 0 !important;
-}
-
-.motion-info h6 {
-  font-family: var(--font-header);
-  color: var(--text);
-  font-size: 1.8rem;
-  font-weight: 800;
-  text-transform: uppercase;
 }
 
 /* --- HUD SLIDE SWITCH --- */
@@ -2141,32 +1751,6 @@ body.light-mode .lottie-slot {
   opacity: 1 !important;
 }
 
-
-/* --- DEFAULT (DARK MODE) --- */
-.motion-lottie-frame {
-  background: var(--bg); /* Uses your main dark background */
-  border: 1px solid var(--border);
-}
-
-.lottie-slot {
-  background: rgba(255, 255, 255, 0.03); /* Subtle dark tile fill */
-  border: 1px dashed rgba(255, 255, 255, 0.15);
-  transition: background 0.3s ease, border-color 0.3s ease;
-}
-
-/* --- LIGHT MODE OVERRIDES --- */
-/* (Change body.light-mode to your actual theme class or attribute like html[data-theme="light"]) */
-body.light-mode .motion-lottie-frame {
-  background: var(--bg); /* Automatically maps to light --bg if --bg changes on body */
-  border-color: var(--accent);
-}
-
-body.light-mode .lottie-slot {
-  background: rgba(0, 0, 0, 0.04); /* Inverted tile fill for light mode */
-  border-color: rgba(0, 0, 0, 0.15);
-}
-
-
 /* ==========================================================================
    Office Page
    ========================================================================== */
@@ -2184,11 +1768,6 @@ body.light-mode .lottie-slot {
   margin-bottom: 2rem;
   box-sizing: border-box !important;
   transition: background 0.3s ease, border-color 0.3s ease !important;
-}
-
-body.light-mode .gallery-display-frame {
-  background: #f1f5f9 !important;
-  border-color: #00a8ff !important;
 }
 
 /* Main Display Viewport */
@@ -2248,8 +1827,11 @@ body.light-mode .gallery-display-frame {
 }
 
 .thumb-item {
+  position: relative;
   width: 125px !important;
   aspect-ratio: 1 / 1;
+  overflow: hidden !important;
+  border-radius: 3px;
   object-fit: cover !important;
   opacity: 1 !important;
   cursor: pointer !important;
@@ -2274,7 +1856,6 @@ body.light-mode .gallery-display-frame {
 /* ==========================================================================
    MOBILE STUFF
    ========================================================================== */
-
 
 /* RESPONSIVE MOBILE STACK */
 @media (max-width: 900px) {
@@ -2305,28 +1886,11 @@ body.light-mode .gallery-display-frame {
   }
 }
 
-
-/* 1. Tablet & Mobile Header Layout (<= 1024px) */
 /* ==========================================================================
-   TABLET & MOBILE BREAKPOINTS (<= 1024px)
+   TABLET & MOBILE BREAKPOINTS (<= 900px)
    ========================================================================== */
 
-/* RESPONSIVE MOBILE STACK */
 @media (max-width: 900px) {
-  .motion-grid-layout {
-    grid-template-columns: 1fr !important;
-  }
-
-@media (max-width: 768px) {
-  .grid-story {
-    grid-template-columns: 1fr !important;
-  }
-  .archive-strip {
-    grid-template-columns: 1fr !important;
-  }
-}
-
-@media (max-width: 1024px) {
   /* 1. Force main nav wrapper into a vertical stack */
   .comic-nav {
     display: flex !important;
@@ -2429,8 +1993,6 @@ body.light-mode .gallery-display-frame {
   }
 
   /* Force "DIGITAL ARTIST." title to ALWAYS break onto two lines */
-  .hero-title,
-  .hero-heading,
   h1 {
     display: block !important;
     white-space: pre-line !important;
@@ -2492,8 +2054,4 @@ body.light-mode .gallery-display-frame {
   .frame-zoom:hover .zoom-img {
     transform: none;
   }
-
-
-}
-
 }
