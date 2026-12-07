@@ -675,3 +675,33 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitles);
   fitTitles();
 })();
+
+/* Mark the current page in the top nav and, on phones, scroll the
+   side-scrolling nav row so that page's link is in view */
+(function () {
+  var strip = document.querySelector('.nav-index-links');
+  if (!strip) return;
+  var norm = function (p) {
+    p = p.split('/').pop().split('?')[0].split('#')[0].replace(/\.html$/i, '').toLowerCase();
+    return p || 'index';
+  };
+  var here = norm(location.pathname);
+  strip.querySelectorAll('a.index-btn').forEach(function (a) {
+    if (norm(a.getAttribute('href') || '') === here) {
+      a.classList.add('is-current');
+      a.setAttribute('aria-current', 'page');
+      if (strip.scrollWidth > strip.clientWidth) {
+        // Centre the current page's link so neighbours show on both sides
+        strip.scrollLeft = Math.max(0, a.offsetLeft - strip.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2);
+      }
+    }
+  });
+  var updateFades = function () {
+    var max = strip.scrollWidth - strip.clientWidth;
+    strip.classList.toggle('more-left', strip.scrollLeft > 4);
+    strip.classList.toggle('more-right', strip.scrollLeft < max - 4);
+  };
+  strip.addEventListener('scroll', updateFades, { passive: true });
+  window.addEventListener('resize', updateFades);
+  updateFades();
+})();
