@@ -471,6 +471,16 @@ function initGallery() {
       mainImg.alt = item.caption || 'Gallery Image';
     }
     thumbs.forEach((t, i) => t.classList.toggle('active', i === activeIndex));
+
+    // Keep the active thumbnail in view when the strip scrolls (phones)
+    const strip = thumbs[activeIndex].parentElement;
+    if (strip && strip.scrollWidth > strip.clientWidth) {
+      const t = thumbs[activeIndex];
+      const left = t.offsetLeft - strip.offsetLeft;
+      if (left < strip.scrollLeft || left + t.offsetWidth > strip.scrollLeft + strip.clientWidth) {
+        strip.scrollTo({ left: left, behavior: 'smooth' });
+      }
+    }
   };
 
   thumbs.forEach((thumb, i) => {
@@ -640,3 +650,28 @@ document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
   loadYouTubeApi();
 });
+
+/* Shrink case-study titles that are too wide for the screen
+   (e.g. "Strawberries." or "Headquarters." on phones) */
+(function () {
+  function fitTitles() {
+    document.querySelectorAll('.header-title-zone h2').forEach(function (h) {
+      h.style.fontSize = '';
+      var zone = h.closest('.header-title-zone') || h.parentElement;
+      var avail = zone.clientWidth;
+      if (!avail) return;
+      var range = document.createRange();
+      range.selectNodeContents(h);
+      var size = parseFloat(getComputedStyle(h).fontSize);
+      var guard = 0;
+      while (range.getBoundingClientRect().width > avail + 1 && size > 16 && guard++ < 80) {
+        size -= 1;
+        h.style.setProperty('font-size', size + 'px', 'important');
+      }
+    });
+  }
+  window.addEventListener('load', fitTitles);
+  window.addEventListener('resize', fitTitles);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitles);
+  fitTitles();
+})();

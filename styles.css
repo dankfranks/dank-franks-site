@@ -2268,3 +2268,104 @@ img.logo-on-light { display: none; }
   .resume-job li { margin-bottom: 0.05rem; }
   .resume-skills { gap: 0.2rem 1.2rem; }
 }
+
+/* Phones: hero buttons on one row; slider beside the theme buttons */
+@media (max-width: 600px) {
+  .hero-links {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+  .hero-link {
+    flex: 1 1 auto;
+    padding: 0.6rem 0.5rem;
+    font-size: 0.85rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .hud-control-module {
+    flex-direction: row !important;
+    max-width: none !important;
+    padding: 0.5rem 0 !important;
+    gap: 1.25rem !important;
+  }
+  .hud-slider-decoration {
+    width: auto !important;
+    flex: 1 1 auto;
+  }
+  .hud-dials {
+    width: auto !important;
+    flex: 0 0 auto;
+  }
+}
+
+/* Phones and tablets: less empty space between work cards, image reel and footer */
+@media (max-width: 768px) {
+  .gates-grid { margin-bottom: 2.5rem; }
+  .gallery-display-frame { margin-bottom: 2.5rem !important; }
+  .container > .skills-section,
+  body > .skills-section { padding-top: 2.5rem; margin-bottom: 2.5rem; }
+}
+
+/* ===== Phone & tablet image layouts (<= 768px) ===== */
+@media (max-width: 768px) {
+  /* Highlight strips: 2x2, or 1x3 when a strip has three images */
+  .case-study-block .archive-section .archive-strip,
+  .archive-section .archive-strip,
+  .archive-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.6rem !important;
+  }
+  .archive-strip:has(> :nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  /* Two image frames in a row stay side by side */
+  .panel-display:has(> .frame:first-child + .frame:last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.6rem !important;
+  }
+  .panel-display:has(> .frame:first-child + .frame:last-child) .frame-img {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+  .panel-display:has(> .frame:first-child + .frame:last-child) .sticker-label {
+    left: 8px;
+    bottom: 8px;
+    padding: 2px 6px;
+    font-size: 0.7rem;
+  }
+
+  /* Packaging spinner displays: 3 columns x 2 rows */
+  .vertical-image-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  /* Illustrated "Extras": fit the grid inside its frame */
+  .thumb-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 0.4rem;
+  }
+  .thumb-grid .thumb-item {
+    width: auto !important;
+    min-width: 0;
+  }
+
+  /* Image reel: three larger thumbnails visible, swipe for the rest */
+  .gallery-thumb-strip {
+    gap: 0.5rem !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .gallery-thumb-strip .thumb-item {
+    flex: 0 0 calc((100% - 1rem) / 3) !important;
+    width: auto !important;
+    scroll-snap-align: start;
+  }
+  /* Reel label sits above the image instead of covering the thumbnails */
+  .gallery-display-frame > .sticker-label {
+    position: static;
+    align-self: flex-start;
+    margin-bottom: 0.75rem;
+  }
+}
