@@ -368,87 +368,64 @@ h1 span {
 
 .gates-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.25rem;
   margin-bottom: 6rem;
 }
 
+/* Image-led project cards: 3 across, then 2 wider ones */
 .gate-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 2rem;
-  text-decoration: none;
-  color: var(--text);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  grid-column: span 2;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: 360px;
-  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 3px;
-  backdrop-filter: blur(8px);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.25s ease, transform 0.25s ease;
 }
+.gate-card:nth-child(4),
+.gate-card:nth-child(5) { grid-column: span 3; }
 
 .gate-card:hover {
-  border-color: var(--card-accent, var(--border-bright));
-  background: var(--surface-hover, var(--border-bright));
-  transform: translateY(-4px);
+  border-color: var(--card-accent, var(--accent));
+  transform: translateY(-3px);
 }
-
-.gate-num { font-size: 0.75rem; font-weight: bold; color: var(--muted); letter-spacing: 0.1em; }
-.gate-name {
-  font-family: var(--font-header);
-  font-size: 1.8rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  line-height: 1.1;
-  margin: 1.5rem 0;
-}
-.gate-card:hover .gate-name { color: var(--card-accent, var(--accent)); }
 
 .gate-preview {
-  width: 100%;
-  height: 220px;
-  margin: 1rem 0;
-  border-radius: 4px;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  background: var(--bg);
 }
-.gate-preview img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease, filter 0.4s ease;
-}
-.gate-card:hover .gate-preview {
-  border-color: var(--card-accent, var(--accent));
-  box-shadow: 0 0 10px var(--card-glow, var(--accent-glow));
-}
-.gate-card:hover .gate-preview img {
-  transform: scale(1.06);
-  filter: brightness(1) contrast(1.15);
-}
+.gate-card:nth-child(4) .gate-preview,
+.gate-card:nth-child(5) .gate-preview { aspect-ratio: 16 / 9; }
 
-.case-links {
-  list-style: none;
-  margin-top: auto;
-  border-top: 1px solid var(--border);
-  padding-top: 1.2rem;
+.gate-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
 }
-.case-links li {
+.gate-card:hover .gate-preview img { transform: scale(1.04); }
+
+.gate-body {
+  padding: 1rem 1.15rem 1.15rem;
+}
+.gate-name {
+  font-family: var(--font-header);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.gate-card:hover .gate-name { color: var(--card-accent, var(--accent)); }
+.gate-meta {
+  margin-top: 0.3rem;
   font-size: 0.85rem;
   color: var(--muted);
-  margin-bottom: 0.6rem;
-  display: flex;
-  align-items: center;
 }
-.case-links li::before {
-  content: '>';
-  color: var(--card-accent, var(--accent));
-  margin-right: 0.6rem;
-  font-weight: bold;
-}
-.gate-card:hover .case-links li { color: var(--text); }
 
 /* --- TOP NAV BAR LAYOUT --- */
 .comic-nav {
@@ -1913,11 +1890,25 @@ body.light-mode .lottie-slot {
 @media (max-width: 768px) {
 
   .grid-story,
-  .archive-strip,
-  .gates-grid {
+  .archive-strip {
     grid-template-columns: 1fr !important;
     gap: 1.25rem !important;
   }
+
+  .gates-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .gate-card,
+  .gate-card:nth-child(4),
+  .gate-card:nth-child(5) { grid-column: span 1; }
+  .gate-card:first-child { grid-column: 1 / -1; }
+  .gate-card:nth-child(4) .gate-preview,
+  .gate-card:nth-child(5) .gate-preview { aspect-ratio: 4 / 3; }
+  .gate-card:first-child .gate-preview { aspect-ratio: 16 / 9; }
+  .gate-body { padding: 0.7rem 0.8rem 0.85rem; }
+  .gate-name { font-size: 0.95rem; }
+  .gate-meta { font-size: 0.75rem; }
 
   /* Single column fallback for panel display ONLY on small mobile screens */
   .panel-display {
@@ -1929,11 +1920,6 @@ body.light-mode .lottie-slot {
     min-height: 380px !important;
   }
 
-  .gates-grid {
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-  }
 
   .frame-img {
     height: 260px;
@@ -2014,5 +2000,116 @@ body.light-mode .lottie-slot {
 
   .frame-zoom:hover .zoom-img {
     transform: none;
+  }
+}
+
+/* Earth theme: intro lines use the body sans-serif instead of mono */
+:root[data-theme="earth"] .header-subtitle {
+  font-family: var(--font-body);
+}
+
+/* About page contact links */
+.spec-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.spec-links a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.spec-links a:hover {
+  text-decoration: underline;
+}
+
+/* Phones: stack the homepage headline above the control panel so the
+   longer headline never pushes the panel off screen */
+@media (max-width: 600px) {
+  header {
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .header-text-group {
+    flex: 1 1 100%;
+  }
+}
+
+/* Homepage: About / Contact links under the headline */
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+.hero-link {
+  display: inline-block;
+  padding: 0.6rem 1.15rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 3px;
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.hero-link:hover,
+.hero-link--primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+.hero-link--primary:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+/* Phones: six nav buttons in a 2-column grid so labels stay readable */
+@media (max-width: 600px) {
+  .nav-index-links {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nav-index-links .index-label {
+    font-size: 0.8rem !important;
+  }
+  .nav-index-links .index-btn {
+    width: auto;
+    justify-content: flex-start !important;
+    padding: 0.6rem 0.6rem !important;
+  }
+}
+
+/* Mid-size screens: let nav buttons size to their labels so all six fit on one row */
+@media (min-width: 901px) and (max-width: 1240px) {
+  .nav-index-links .index-btn { width: auto; }
+}
+.back-lnk { white-space: nowrap; }
+
+/* Phones: keep wide case-study images and long headings inside the screen
+   (fixes sideways scrolling on the Illustration page) */
+@media (max-width: 768px) {
+  .panel-display {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+@media (max-width: 480px) {
+  .case-study-block .header-title-zone h2 {
+    font-size: min(4rem, 13vw);
+  }
+}
+
+/* About page: give the bio breathing room above the section divider */
+.grid-story + .skills-section {
+  margin-top: 4rem;
+}
+
+/* Motion page, stacked layout: put the Dark/Light switch right under the
+   animations, above the steps */
+@media (max-width: 900px) {
+  .motion-info-stack .theme-toggle-wrapper {
+    order: -1;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    border-top: none !important;
   }
 }

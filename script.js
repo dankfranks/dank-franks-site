@@ -52,7 +52,7 @@ function initPresets() {
   document.querySelectorAll('.preset-btn').forEach(btn => {
     btn.addEventListener('click', () => setPreset(btn.dataset.preset));
   });
-  setPreset(localStorage.getItem('hud-preset') || 'cyber');
+  setPreset(localStorage.getItem('hud-preset') || 'earth');
 }
 
 // ==========================================
